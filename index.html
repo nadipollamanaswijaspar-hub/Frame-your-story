@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frame Your Story - AWS Powered Photographer Booking System</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter and Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            500: '#b87d65',
+                            600: '#9c634c',
+                            900: '#2d2420',
+                        },
+                        aws: {
+                            orange: '#FF9900',
+                            dark: '#232F3E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-40 bg-white/90 backdrop-blur-md border-b border-stone-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-stone-900 text-white rounded-xl flex items-center justify-center shadow-md group-hover:bg-brand-600 transition-colors">
+                        <i class="fa-solid fa-camera-retro text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-tight text-stone-900 block leading-none">Frame Your Story</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-aws-orange flex items-center gap-1 mt-0.5">
+                            <i class="fa-brands fa-aws text-sm"></i> Cloud Powered
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#templates" class="text-sm font-medium text-stone-600 hover:text-brand-600 transition-colors">Templates & Gallery</a>
+                    <a href="#package-builder" class="text-sm font-medium text-stone-600 hover:text-brand-600 transition-colors">Package Builder</a>
+                    <a href="#photographers" class="text-sm font-medium text-stone-600 hover:text-brand-600 transition-colors">Photographers</a>
+                    <a href="#my-bookings" class="text-sm font-medium text-stone-600 hover:text-brand-600 transition-colors">My Bookings</a>
+                    <a href="#aws-architecture" class="text-sm font-medium text-stone-600 hover:text-brand-600 transition-colors">AWS Architecture</a>
+                    <button onclick="openBookingModal()" class="bg-stone-900 hover:bg-brand-600 text-white text-sm font-medium px-6 py-2.5 rounded-full shadow-lg shadow-stone-900/20 transition-all transform hover:-translate-y-0.5">
+                        Book a Session
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button onclick="openBookingModal()" class="bg-stone-900 text-white text-xs font-medium px-4 py-2 rounded-full">
+                        Book Now
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="w-9 h-9 rounded-full bg-stone-100 text-stone-800 flex items-center justify-center">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 py-4 space-y-3 shadow-lg">
+            <a href="#templates" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-700 hover:text-brand-600">Templates & Gallery</a>
+            <a href="#package-builder" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-700 hover:text-brand-600">Package Builder</a>
+            <a href="#photographers" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-700 hover:text-brand-600">Photographers</a>
+            <a href="#my-bookings" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-700 hover:text-brand-600">My Bookings</a>
+            <a href="#aws-architecture" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-700 hover:text-brand-600">AWS Architecture</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Background Image with Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80" 
+                 onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/2d2420/ffffff?text=Bride+%26+Groom+Wedding+Moment';"
+                 alt="Bride and Groom Wedding" 
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-900/70 to-stone-900/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-8">
+                    Every moment Deserves to be remembered.
+                </h1>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#templates" class="inline-flex justify-center items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-medium px-8 py-3.5 rounded-full shadow-xl transition-all transform hover:-translate-y-0.5">
+                        Explore Templates <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                    <button onclick="openBookingModal()" class="inline-flex justify-center items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 font-medium px-8 py-3.5 rounded-full transition-all">
+                        <i class="fa-regular fa-calendar-check"></i> Check Availability
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates & Bride/Groom Gallery Section -->
+    <section id="templates" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-600 font-semibold text-xs uppercase tracking-widest">Curated Collections</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2 mb-4">Photography Templates</h2>
+                <p class="text-stone-600 text-sm sm:text-base">Choose from our signature wedding templates. Every photo is stored securely in AWS S3 and delivered globally via CloudFront CDN.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="filter-buttons">
+                <button onclick="filterTemplates('all')" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium bg-stone-900 text-white shadow-md transition-all" data-filter="all">All</button>
+                <button onclick="filterTemplates('wedding')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition-all" data-filter="wedding">Weddings</button>
+                <button onclick="filterTemplates('prewedding')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition-all" data-filter="prewedding">Pre-Wedding</button>
+                <button onclick="filterTemplates('birthday')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition-all" data-filter="birthday">Birthdays</button>
+                <button onclick="filterTemplates('album')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition-all" data-filter="album">Custom Albums</button>
+                <button onclick="filterTemplates('background')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition-all" data-filter="background">Backgrounds</button>
+                <button onclick="filterTemplates('trips')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition-all" data-filter="trips">Trips & Viewpoints</button>
+            </div>
+
+            <!-- Templates Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="templates-grid">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Package Builder Section -->
+    <section id="package-builder" class="py-20 bg-stone-100 border-t border-stone-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-600 font-semibold text-xs uppercase tracking-widest">Tailored Pricing</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2 mb-3">Custom Package Builder</h2>
+                <p class="text-stone-600 text-sm">Customize your bride & groom wedding shoot and get an instant estimate before booking.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-stone-200 p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-5">
+                    <div>
+                        <label class="flex justify-between text-sm font-semibold text-stone-800 mb-2">
+                            <span>Coverage Hours</span>
+                            <span id="hoursLabel" class="text-brand-600">6 hrs</span>
+                        </label>
+                        <input type="range" id="pkgHours" min="2" max="12" value="6" oninput="updatePackagePrice()" class="w-full accent-brand-600 cursor-pointer">
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="flex items-center justify-between p-3.5 rounded-xl border border-stone-200 hover:bg-stone-50 cursor-pointer">
+                            <span class="text-sm font-medium text-stone-700"><i class="fa-solid fa-helicopter text-brand-500 mr-2"></i> Drone Aerial Coverage</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-semibold text-stone-500">+$350</span>
+                                <input type="checkbox" id="addonDrone" onchange="updatePackagePrice()" class="w-4 h-4 accent-brand-600 rounded">
+                            </div>
+                        </label>
+                        <label class="flex items-center justify-between p-3.5 rounded-xl border border-stone-200 hover:bg-stone-50 cursor-pointer">
+                            <span class="text-sm font-medium text-stone-700"><i class="fa-solid fa-book-open text-brand-500 mr-2"></i> Luxury Printed Photo Album</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-semibold text-stone-500">+$280</span>
+                                <input type="checkbox" id="addonAlbum" onchange="updatePackagePrice()" class="w-4 h-4 accent-brand-600 rounded">
+                            </div>
+                        </label>
+                        <label class="flex items-center justify-between p-3.5 rounded-xl border border-stone-200 hover:bg-stone-50 cursor-pointer">
+                            <span class="text-sm font-medium text-stone-700"><i class="fa-solid fa-film text-brand-500 mr-2"></i> 4K Cinematic Highlight Reel</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-semibold text-stone-500">+$450</span>
+                                <input type="checkbox" id="addonVideo" onchange="updatePackagePrice()" class="w-4 h-4 accent-brand-600 rounded">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-stone-900 text-white rounded-2xl p-8 text-center flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-aws-orange font-semibold mb-2">Estimated Total</p>
+                        <div class="font-serif text-5xl font-bold mb-2" id="customPrice">$900</div>
+                        <p class="text-xs text-stone-400 mb-6">Includes cloud backup on AWS S3 & online gallery link</p>
+                    </div>
+                    <button onclick="bookCustomPackage()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3.5 rounded-xl shadow-lg transition-all">
+                        Book This Custom Package
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Photographers Section -->
+    <section id="photographers" class="py-20 bg-stone-50 border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-brand-600 font-semibold text-xs uppercase tracking-widest">Master Storytellers</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Book Our Photographers</h2>
+                </div>
+                <p class="text-stone-600 text-sm max-w-md">Real-time availability synced directly with AWS DynamoDB and automated SMS/Email confirmations via AWS SNS & SES.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="photographers-grid">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- My Bookings Section (Simulated AWS DynamoDB Table) -->
+    <section id="my-bookings" class="py-20 bg-white border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-brand-600 font-semibold text-xs uppercase tracking-widest flex items-center gap-1.5">
+                        <i class="fa-solid fa-database"></i> AWS DynamoDB Sync
+                    </span>
+                    <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">My Bookings</h2>
+                </div>
+                <button onclick="clearBookings()" class="text-xs font-medium text-stone-500 hover:text-red-600 transition-colors">
+                    <i class="fa-regular fa-trash-can mr-1"></i> Clear Local History
+                </button>
+            </div>
+
+            <div class="overflow-x-auto bg-stone-50 border border-stone-200 rounded-2xl shadow-sm">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-stone-100 text-stone-600 text-xs uppercase tracking-wider border-b border-stone-200">
+                        <tr>
+                            <th class="px-6 py-4 font-semibold">Booking ID</th>
+                            <th class="px-6 py-4 font-semibold">Couple / Client</th>
+                            <th class="px-6 py-4 font-semibold">Template</th>
+                            <th class="px-6 py-4 font-semibold">Photographer</th>
+                            <th class="px-6 py-4 font-semibold">Event Date</th>
+                            <th class="px-6 py-4 font-semibold">Package</th>
+                            <th class="px-6 py-4 font-semibold">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody" class="divide-y divide-stone-200 text-stone-700">
+                        <!-- Populated via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- AWS Architecture Showcase -->
+    <section id="aws-architecture" class="py-20 bg-aws-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-aws-orange font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-aws text-xl"></i> Cloud Infrastructure
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">How Frame Your Story Scales</h2>
+                <p class="text-stone-300 text-sm sm:text-base">Engineered for high reliability, instant photo delivery, and zero-downtime wedding bookings.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- AWS S3 -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-aws-orange/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-aws-orange/20 text-aws-orange flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-bucket"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Amazon S3 & CloudFront</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Stores high-resolution Bride & Groom wedding templates with global edge caching for ultra-fast gallery loading.</p>
+                </div>
+
+                <!-- AWS Lambda -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-aws-orange/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-aws-orange/20 text-aws-orange flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">API Gateway & Lambda</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Serverless backend processing booking requests, template selections, and availability checks in milliseconds.</p>
+                </div>
+
+                <!-- DynamoDB -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-aws-orange/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-aws-orange/20 text-aws-orange flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Amazon DynamoDB</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">NoSQL database storing photographer schedules, client bookings, and wedding package metadata with single-digit ms latency.</p>
+                </div>
+
+                <!-- SNS / SES -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-aws-orange/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-aws-orange/20 text-aws-orange flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Amazon SNS & SES</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Dispatches instant booking confirmations, calendar invites, and wedding shoot reminders to couples and photographers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-camera-retro text-brand-500 text-xl"></i>
+                <span class="font-serif text-white text-lg font-bold">Frame Your Story</span>
+            </div>
+            <p class="text-xs text-center sm:text-left">&copy; 2026 Frame Your Story — AWS Powered Photographer Booking System. All rights reserved.</p>
+            <div class="flex gap-4 text-lg">
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-pinterest"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-aws"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden transform transition-all animate-fade-in">
+            <!-- Modal Header -->
+            <div class="bg-stone-900 text-white px-6 py-5 flex justify-between items-center">
+                <div>
+                    <h3 class="font-serif text-xl font-bold">Book Your Session</h3>
+                    <p class="text-xs text-stone-300 mt-0.5 flex items-center gap-1.5">
+                        <i class="fa-brands fa-aws text-aws-orange"></i> Instant AWS Lambda Confirmation
+                    </p>
+                </div>
+                <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Booking Form -->
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name *</label>
+                        <input type="text" id="clientName" required placeholder="e.g., Priya & Arjun" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address *</label>
+                        <input type="email" id="clientEmail" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Selected Template</label>
+                        <select id="selectedTemplate" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm bg-white">
+                            <!-- Filled via JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Photographer</label>
+                        <select id="selectedPhotographer" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm bg-white">
+                            <!-- Filled via JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Event Date *</label>
+                        <input type="date" id="eventDate" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Package</label>
+                        <select id="packageType" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm bg-white">
+                            <option value="Gold Wedding ($1,200)">Gold Wedding ($1,200)</option>
+                            <option value="Royal Bride & Groom ($2,400)">Royal Bride & Groom ($2,400)</option>
+                            <option value="Candid Pre-Wedding ($850)">Candid Pre-Wedding ($850)</option>
+                            <option value="Birthday Bash ($600)">Birthday Bash ($600)</option>
+                            <option value="Trips & Viewpoint Session ($750)">Trips & Viewpoint Session ($750)</option>
+                            <option value="Custom Album & Backdrop ($450)">Custom Album & Backdrop ($450)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold py-3 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Confirm Booking via AWS
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/90 backdrop-blur-md p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div onclick="event.stopPropagation()" class="max-w-4xl w-full text-center">
+            <img id="lightboxImg" src="" alt="Preview" class="max-h-[80vh] w-auto mx-auto rounded-2xl shadow-2xl border border-white/10">
+            <p id="lightboxCaption" class="text-white font-serif text-lg mt-4"></p>
+        </div>
+    </div>
+
+    <!-- Template Gallery, Slideshow & Video Modal -->
+    <div id="galleryModal" onclick="closeGalleryModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/92 backdrop-blur-md p-3 sm:p-6">
+        <div onclick="event.stopPropagation()" class="bg-stone-900 border border-stone-700/80 rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-stone-800">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="galleryTag" class="text-[11px] font-semibold uppercase tracking-wider text-aws-orange"></span>
+                        <span id="galleryPrice" class="text-[11px] font-semibold text-stone-300 bg-stone-800 px-2 py-0.5 rounded-full"></span>
+                    </div>
+                    <h3 id="galleryTitle" class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5"></h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="tabPhotosBtn" onclick="switchGalleryTab('photos')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white transition-all">
+                        <i class="fa-regular fa-images mr-1"></i> Photos & Slideshow
+                    </button>
+                    <button id="tabVideoBtn" onclick="switchGalleryTab('video')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all">
+                        <i class="fa-solid fa-play mr-1"></i> Highlight Video
+                    </button>
+                    <button onclick="closeGalleryModal()" class="w-9 h-9 rounded-full bg-stone-800 hover:bg-stone-700 text-white flex items-center justify-center transition-colors ml-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Photos & Slideshow View -->
+            <div id="galleryPhotosView" class="p-4 sm:p-6">
+                <div class="relative rounded-2xl overflow-hidden bg-black aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center group">
+                    <img id="slideImage" src="" alt="Gallery Slide" class="w-full h-full object-contain transition-opacity duration-300">
+                    <!-- Prev / Next Arrows -->
+                    <button onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <!-- Slide Counter & Auto-play -->
+                    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-black/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
+                        <span id="slideCounter" class="text-xs font-medium text-white">1 / 3</span>
+                        <span class="w-px h-3 bg-white/20"></span>
+                        <button id="slideshowToggleBtn" onclick="toggleSlideshow()" class="text-xs font-semibold text-aws-orange hover:text-amber-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-pause"></i> Pause Slideshow
+                        </button>
+                    </div>
+                </div>
+                <!-- Thumbnails Strip -->
+                <div id="galleryThumbs" class="flex gap-3 mt-4 overflow-x-auto pb-1 justify-center">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Video View -->
+            <div id="galleryVideoView" class="hidden p-4 sm:p-6">
+                <div class="rounded-2xl overflow-hidden bg-black aspect-video flex items-center justify-center relative border border-stone-800">
+                    <video id="galleryVideoPlayer" controls class="w-full h-full object-cover" poster="">
+                        <source id="galleryVideoSource" src="" type="video/mp4">
+                        Your browser does not support HTML5 video.
+                    </video>
+                </div>
+                <p id="galleryVideoCaption" class="text-xs text-stone-400 text-center mt-3">Cinematic highlight preview streamed from AWS S3 & CloudFront.</p>
+            </div>
+
+            <!-- Photographer Footer & Action -->
+            <div class="px-6 py-4 bg-stone-950/60 border-t border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img id="galleryPhotographerImg" src="" alt="Photographer" class="w-11 h-11 rounded-full object-cover border border-stone-700">
+                    <div>
+                        <p id="galleryPhotographerName" class="text-sm font-semibold text-white"></p>
+                        <p id="galleryPhotographerExp" class="text-xs text-stone-400"></p>
+                    </div>
+                </div>
+                <button id="galleryBookBtn" class="bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg transition-all flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-calendar-check"></i> Book This Template
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast (No alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-stone-900 text-white px-5 py-4 rounded-2xl shadow-2xl border border-stone-700 flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <h4 class="font-semibold text-sm" id="toastTitle">Booking Confirmed!</h4>
+            <p class="text-xs text-stone-300 mt-1" id="toastMessage">Your request has been saved to AWS DynamoDB.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Curated Templates Data (Weddings, Birthdays, Custom Albums, Backgrounds, Pre-Wedding, Trips & Viewpoints)
+        const templatesData = [
+            {
+                id: 'tpl-1',
+                title: 'Royal Bridal Glow',
+                category: 'wedding',
+                tag: 'Wedding • Bride',
+                price: '$1,200',
+                photographer: 'Meera Reddy',
+                exp: '8 Years Experience',
+                img: 'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Soft natural lighting focusing on intricate bridal details, veil portraits, and timeless elegance.'
+            },
+            {
+                id: 'tpl-2',
+                title: 'Classic Groom Editorial',
+                category: 'wedding',
+                tag: 'Wedding • Groom',
+                price: '$950',
+                photographer: 'Vikram Patel',
+                exp: '7 Years Experience',
+                img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Sharp, magazine-style groom portraits highlighting tailored suits, watches, and confident posture.'
+            },
+            {
+                id: 'tpl-3',
+                title: 'Golden Hour Promise',
+                category: 'prewedding',
+                tag: 'Pre-Wedding Shoot',
+                price: '$850',
+                photographer: 'Aarav Sharma',
+                exp: '10 Years Experience',
+                img: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Romantic sunset captures of the bride and groom surrounded by warm golden tones and candid joy.'
+            },
+            {
+                id: 'tpl-4',
+                title: 'Milestone Birthday Celebration',
+                category: 'birthday',
+                tag: 'Birthdays',
+                price: '$600',
+                photographer: 'Meera Reddy',
+                exp: '8 Years Experience',
+                img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Vibrant candid coverage for birthdays, cake-cutting moments, confetti, and family portraits.'
+            },
+            {
+                id: 'tpl-5',
+                title: 'Luxury Layflat Photo Album',
+                category: 'album',
+                tag: 'Custom Albums',
+                price: '$280',
+                photographer: 'Aarav Sharma',
+                exp: '10 Years Experience',
+                img: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Handcrafted hardcover albums with custom cover engraving, archival matte paper, and cloud backup.'
+            },
+            {
+                id: 'tpl-6',
+                title: 'Botanical & Studio Backdrops',
+                category: 'background',
+                tag: 'Background Setting',
+                price: '$450',
+                photographer: 'Meera Reddy',
+                exp: '8 Years Experience',
+                img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Curated floral arches, minimalist studio drapes, and custom-lit theme sets tailored to your event.'
+            },
+            {
+                id: 'tpl-7',
+                title: 'Scenic Mountain Trip Shoot',
+                category: 'trips',
+                tag: 'Trips & Travel',
+                price: '$750',
+                photographer: 'Vikram Patel',
+                exp: '7 Years Experience',
+                img: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Destination travel photography capturing road trips, hikes, and authentic adventure memories.'
+            },
+            {
+                id: 'tpl-8',
+                title: 'Cliffside Sunrise Viewpoint',
+                category: 'trips',
+                tag: 'Beautiful Viewpoints',
+                price: '$900',
+                photographer: 'Vikram Patel',
+                exp: '7 Years Experience',
+                img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Breathtaking wide-angle portraits framed by iconic valleys, lakes, and golden sunrise horizons.'
+            },
+            {
+                id: 'tpl-9',
+                title: 'Forever Begins Here',
+                category: 'wedding',
+                tag: 'Wedding • Couple',
+                price: '$2,600',
+                photographer: 'Aarav Sharma',
+                exp: '10 Years Experience',
+                img: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Complete wedding day narrative capturing vows, first dance, and intimate couple portraits.'
+            },
+            {
+                id: 'tpl-10',
+                title: 'Sacred Vows Exchange',
+                category: 'wedding',
+                tag: 'Wedding • Couple',
+                price: '$1,850',
+                photographer: 'Aarav Sharma',
+                exp: '10 Years Experience',
+                img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Emotional close-ups of the bride and groom exchanging rings and vows under soft ceremony lighting.'
+            },
+            {
+                id: 'tpl-11',
+                title: 'Veil & Whisper Portrait',
+                category: 'wedding',
+                tag: 'Wedding • Couple',
+                price: '$1,400',
+                photographer: 'Meera Reddy',
+                exp: '8 Years Experience',
+                img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Dreamy outdoor portrait framed beneath a flowing bridal veil for an intimate, cinematic look.'
+            },
+            {
+                id: 'tpl-12',
+                title: 'Evening First Dance',
+                category: 'wedding',
+                tag: 'Wedding • Couple',
+                price: '$1,550',
+                photographer: 'Vikram Patel',
+                exp: '7 Years Experience',
+                img: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Romantic low-light reception photography capturing the couple’s first dance amidst fairy lights.'
+            },
+            {
+                id: 'tpl-13',
+                title: 'Sunset Reception Stroll',
+                category: 'wedding',
+                tag: 'Wedding • Couple',
+                price: '$1,650',
+                photographer: 'Aarav Sharma',
+                exp: '10 Years Experience',
+                img: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'
+                ],
+                video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                desc: 'Natural candid walk-through shots of the newlyweds soaking in their golden hour moments together.'
+            }
+        ];
+
+        // Photographers Data
+        const photographersData = [
+            {
+                name: 'Aarav Sharma',
+                specialty: 'Royal Bride & Groom Weddings',
+                experience: '10 Years Experience',
+                rating: '4.9',
+                reviews: 128,
+                img: 'https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                name: 'Meera Reddy',
+                specialty: 'Candid Bridal & Editorial',
+                experience: '8 Years Experience',
+                rating: '5.0',
+                reviews: 94,
+                img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                name: 'Vikram Patel',
+                specialty: 'Cinematic Groom & Destination',
+                experience: '7 Years Experience',
+                rating: '4.8',
+                reviews: 112,
+                img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80'
+            }
+        ];
+
+        // Helper to find photographer avatar
+        function getPhotographerObj(name) {
+            return photographersData.find(p => p.name === name) || photographersData[0];
+        }
+
+        // Render Templates Grid (with Photographer Name, Experience & Gallery Trigger)
+        function renderTemplates(filter = 'all') {
+            const grid = document.getElementById('templates-grid');
+            const filtered = filter === 'all' 
+                ? templatesData 
+                : templatesData.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(tpl => {
+                const ph = getPhotographerObj(tpl.photographer);
+                return `
+                <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-stone-200 cursor-pointer" onclick="openGalleryModal('${tpl.id}')">
+                        <img src="${tpl.img}" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/2d2420/ffffff?text=${encodeURIComponent(tpl.title)}';"
+                             alt="${tpl.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-stone-900 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+                            ${tpl.tag}
+                        </span>
+                        <span class="absolute bottom-4 right-4 bg-stone-900/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            ${tpl.price}
+                        </span>
+                        <div class="absolute inset-0 bg-stone-950/0 group-hover:bg-stone-950/35 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-stone-900 text-xs font-semibold px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5">
+                                <i class="fa-solid fa-play text-brand-600"></i> View Gallery, Video & Slideshow
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">${tpl.title}</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">${tpl.desc}</p>
+
+                        <!-- Photographer Details below template -->
+                        <div class="flex items-center gap-3 p-3 mb-4 rounded-xl bg-white border border-stone-200/80">
+                            <img src="${ph.img}" alt="${ph.name}" class="w-10 h-10 rounded-full object-cover shrink-0">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold text-stone-900 truncate">${ph.name}</p>
+                                <p class="text-[11px] text-stone-500"><i class="fa-solid fa-award text-brand-500 mr-1"></i>${tpl.exp}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="openGalleryModal('${tpl.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-stone-100 border border-stone-200 text-stone-800 font-medium text-xs hover:bg-stone-200 transition-all">
+                                <i class="fa-regular fa-images mr-1"></i> Gallery
+                            </button>
+                            <button onclick="openBookingModal('${tpl.title}', '${ph.name}')" class="flex-1 py-2.5 px-3 rounded-xl bg-stone-900 text-white font-medium text-xs hover:bg-brand-600 transition-all">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Filter Handler
+        function filterTemplates(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-full text-sm font-medium bg-stone-900 text-white shadow-md transition-all';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition-all';
+                }
+            });
+            renderTemplates(category);
+        }
+
+        // Render Photographers Grid
+        function renderPhotographers() {
+            const grid = document.getElementById('photographers-grid');
+            grid.innerHTML = photographersData.map(p => `
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-lg transition-all flex items-center gap-4">
+                    <img src="${p.img}" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/150x150/b87d65/ffffff?text=${encodeURIComponent(p.name[0])}';"
+                         alt="${p.name}" 
+                         class="w-20 h-20 rounded-2xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-serif text-lg font-bold text-stone-900 truncate">${p.name}</h3>
+                        <p class="text-xs text-stone-500 mb-2 truncate">${p.specialty}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-amber-600 flex items-center gap-1">
+                                <i class="fa-solid fa-star"></i> ${p.rating} (${p.reviews})
+                            </span>
+                            <button onclick="openBookingModal(null, '${p.name}')" class="text-xs font-semibold text-brand-600 hover:text-brand-500 underline">
+                                Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Populate Modal Dropdowns
+        function populateSelects() {
+            const tplSelect = document.getElementById('selectedTemplate');
+            tplSelect.innerHTML = templatesData.map(t => `<option value="${t.title}">${t.title}</option>`).join('');
+
+            const phSelect = document.getElementById('selectedPhotographer');
+            phSelect.innerHTML = photographersData.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+        }
+
+        // Modal Controls
+        function openBookingModal(templateTitle = null, photographerName = null) {
+            if (templateTitle) {
+                document.getElementById('selectedTemplate').value = templateTitle;
+            }
+            if (photographerName) {
+                document.getElementById('selectedPhotographer').value = photographerName;
+            }
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Handle Booking Form Submission (Simulates AWS API Gateway -> Lambda -> DynamoDB)
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Syncing with AWS...';
+
+            const name = document.getElementById('clientName').value;
+            const tpl = document.getElementById('selectedTemplate').value;
+            const ph = document.getElementById('selectedPhotographer').value;
+            const date = document.getElementById('eventDate').value;
+            const pkg = document.getElementById('packageType').value;
+            const bookingId = 'CM-' + Math.floor(100000 + Math.random() * 900000);
+
+            setTimeout(() => {
+                saveBooking({ bookingId, name, tpl, ph, date, pkg, status: 'Confirmed' });
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                closeBookingModal();
+                document.getElementById('bookingForm').reset();
+                showToast(`Booking ${bookingId} Confirmed!`, `Thank you ${name}. "${tpl}" with ${ph} is saved in AWS DynamoDB.`);
+            }, 900);
+        }
+
+        // Custom Package Builder Logic
+        function updatePackagePrice() {
+            const hours = parseInt(document.getElementById('pkgHours').value, 10);
+            document.getElementById('hoursLabel').innerText = `${hours} hrs`;
+            let total = hours * 150;
+            if (document.getElementById('addonDrone').checked) total += 350;
+            if (document.getElementById('addonAlbum').checked) total += 280;
+            if (document.getElementById('addonVideo').checked) total += 450;
+            document.getElementById('customPrice').innerText = `$${total.toLocaleString()}`;
+        }
+
+        function bookCustomPackage() {
+            const hours = document.getElementById('pkgHours').value;
+            const total = document.getElementById('customPrice').innerText;
+            const select = document.getElementById('packageType');
+            const customLabel = `Custom (${hours} hrs - ${total})`;
+            let existing = Array.from(select.options).find(opt => opt.text.startsWith('Custom ('));
+            if (existing) {
+                existing.value = customLabel;
+                existing.text = customLabel;
+            } else {
+                const opt = document.createElement('option');
+                opt.value = customLabel;
+                opt.text = customLabel;
+                select.appendChild(opt);
+            }
+            select.value = customLabel;
+            openBookingModal();
+        }
+
+        // LocalStorage Booking History (Simulates DynamoDB)
+        function getBookings() {
+            return JSON.parse(localStorage.getItem('cm_bookings') || '[]');
+        }
+
+        function saveBooking(booking) {
+            const list = getBookings();
+            list.unshift(booking);
+            localStorage.setItem('cm_bookings', JSON.stringify(list));
+            renderBookings();
+        }
+
+        function renderBookings() {
+            const tbody = document.getElementById('bookingsTableBody');
+            const list = getBookings();
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="px-6 py-8 text-center text-stone-400">No bookings yet. Book a session above to see it synced here!</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = list.map(b => `
+                <tr class="hover:bg-white transition-colors">
+                    <td class="px-6 py-4 font-mono text-xs font-semibold text-stone-900">${b.bookingId}</td>
+                    <td class="px-6 py-4 font-medium">${b.name}</td>
+                    <td class="px-6 py-4">${b.tpl}</td>
+                    <td class="px-6 py-4">${b.ph}</td>
+                    <td class="px-6 py-4">${b.date}</td>
+                    <td class="px-6 py-4 text-xs">${b.pkg}</td>
+                    <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">${b.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function clearBookings() {
+            localStorage.removeItem('cm_bookings');
+            renderBookings();
+            showToast('History Cleared', 'Local DynamoDB cache has been reset.');
+        }
+
+        // Lightbox Controls
+        function openLightbox(src, title) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').innerText = title;
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Gallery, Slideshow & Video Modal State
+        let activeGalleryTpl = null;
+        let currentSlideIndex = 0;
+        let slideshowInterval = null;
+        let isSlideshowPlaying = true;
+
+        function openGalleryModal(templateId) {
+            activeGalleryTpl = templatesData.find(t => t.id === templateId);
+            if (!activeGalleryTpl) return;
+
+            const ph = getPhotographerObj(activeGalleryTpl.photographer);
+            document.getElementById('galleryTag').innerText = activeGalleryTpl.tag;
+            document.getElementById('galleryPrice').innerText = activeGalleryTpl.price;
+            document.getElementById('galleryTitle').innerText = activeGalleryTpl.title;
+            document.getElementById('galleryPhotographerImg').src = ph.img;
+            document.getElementById('galleryPhotographerName').innerText = ph.name;
+            document.getElementById('galleryPhotographerExp').innerText = `${activeGalleryTpl.exp} • ${ph.specialty}`;
+
+            // Video setup
+            const videoPlayer = document.getElementById('galleryVideoPlayer');
+            const videoSource = document.getElementById('galleryVideoSource');
+            videoPlayer.poster = activeGalleryTpl.img;
+            videoSource.src = activeGalleryTpl.video;
+            videoPlayer.load();
+
+            // Book button binding
+            document.getElementById('galleryBookBtn').onclick = () => {
+                closeGalleryModal();
+                openBookingModal(activeGalleryTpl.title, ph.name);
+            };
+
+            currentSlideIndex = 0;
+            renderGallerySlide();
+            switchGalleryTab('photos');
+
+            const modal = document.getElementById('galleryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            isSlideshowPlaying = true;
+            startSlideshow();
+        }
+
+        function closeGalleryModal() {
+            stopSlideshow();
+            const videoPlayer = document.getElementById('galleryVideoPlayer');
+            videoPlayer.pause();
+            const modal = document.getElementById('galleryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderGallerySlide() {
+            if (!activeGalleryTpl) return;
+            const slides = activeGalleryTpl.gallery || [activeGalleryTpl.img];
+            const slideImg = document.getElementById('slideImage');
+            slideImg.style.opacity = '0.3';
+            setTimeout(() => {
+                slideImg.src = slides[currentSlideIndex];
+                slideImg.style.opacity = '1';
+            }, 120);
+
+            document.getElementById('slideCounter').innerText = `${currentSlideIndex + 1} / ${slides.length}`;
+
+            const thumbs = document.getElementById('galleryThumbs');
+            thumbs.innerHTML = slides.map((src, idx) => `
+                <img src="${src}" onclick="goToSlide(${idx})"
+                     class="h-16 w-24 object-cover rounded-xl cursor-pointer border-2 transition-all shrink-0 ${idx === currentSlideIndex ? 'border-brand-500 scale-105 opacity-100' : 'border-transparent opacity-60 hover:opacity-100'}">
+            `).join('');
+        }
+
+        function nextSlide() {
+            if (!activeGalleryTpl) return;
+            const slides = activeGalleryTpl.gallery || [activeGalleryTpl.img];
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            renderGallerySlide();
+        }
+
+        function prevSlide() {
+            if (!activeGalleryTpl) return;
+            const slides = activeGalleryTpl.gallery || [activeGalleryTpl.img];
+            currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+            renderGallerySlide();
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            renderGallerySlide();
+        }
+
+        function startSlideshow() {
+            stopSlideshow();
+            slideshowInterval = setInterval(nextSlide, 3000);
+            document.getElementById('slideshowToggleBtn').innerHTML = '<i class="fa-solid fa-pause"></i> Pause Slideshow';
+        }
+
+        function stopSlideshow() {
+            if (slideshowInterval) {
+                clearInterval(slideshowInterval);
+                slideshowInterval = null;
+            }
+            const btn = document.getElementById('slideshowToggleBtn');
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-play"></i> Play Slideshow';
+        }
+
+        function toggleSlideshow() {
+            isSlideshowPlaying = !isSlideshowPlaying;
+            if (isSlideshowPlaying) startSlideshow();
+            else stopSlideshow();
+        }
+
+        function switchGalleryTab(tab) {
+            const photosView = document.getElementById('galleryPhotosView');
+            const videoView = document.getElementById('galleryVideoView');
+            const tabPhotosBtn = document.getElementById('tabPhotosBtn');
+            const tabVideoBtn = document.getElementById('tabVideoBtn');
+            const videoPlayer = document.getElementById('galleryVideoPlayer');
+
+            if (tab === 'photos') {
+                photosView.classList.remove('hidden');
+                videoView.classList.add('hidden');
+                tabPhotosBtn.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white transition-all';
+                tabVideoBtn.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all';
+                videoPlayer.pause();
+                if (isSlideshowPlaying) startSlideshow();
+            } else {
+                photosView.classList.add('hidden');
+                videoView.classList.remove('hidden');
+                tabVideoBtn.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white transition-all';
+                tabPhotosBtn.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all';
+                stopSlideshow();
+            }
+        }
+
+        // Custom Toast Notification
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').innerText = title;
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Initialize Page
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        window.onload = function () {
+            renderTemplates('all');
+            renderPhotographers();
+            populateSelects();
+            updatePackagePrice();
+            renderBookings();
+        };
+    </script>
+</body>
+</html>
